@@ -22,6 +22,8 @@ import {
   FaGlobe,
   FaRegClock,
 } from "react-icons/fa";
+import { useMutation } from "@tanstack/react-query";
+import { submitEnquiry } from "@/services/enquiry.service";
 
 type CountryOption = {
   label: string;
@@ -92,6 +94,7 @@ export default function EnquiryForm() {
     watch,
     setValue,
     control,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<EnquiryFormValues>({
     resolver: zodResolver(enquirySchema),
@@ -111,6 +114,10 @@ export default function EnquiryForm() {
 
   const selectedInterests = watch("interests") || [];
   const requirements = watch("requirements") || "";
+
+  const enquiryMutation = useMutation({
+    mutationFn: submitEnquiry,
+  });
 
   // -------------------- STYLES --------------------
 
@@ -136,18 +143,46 @@ export default function EnquiryForm() {
 
   // -------------------- SUBMIT --------------------
 
+  // -------------------- SUBMIT --------------------
+
   const onSubmit = async (data: EnquiryFormValues) => {
     try {
-      console.log("Business Enquiry:", data);
+      const payload = {
+        fullName: data.fullName.trim(),
+        businessEmail: data.email.trim(),
+        companyName: data.companyName?.trim() || "",
+        designation: data.designation?.trim() || "",
+        mobile: data.mobile || "",
+        whatsapp: data.whatsapp || "",
+        country: data.country || "",
+        areaOfInterest: data.interests || [],
+        requirements: data.requirements?.trim() || "",
+      };
 
-      // Connect your actual API here.
+      const response = await enquiryMutation.mutateAsync(payload);
 
-      toast.success("Enquiry submitted successfully!", {
-        description: "Your information is ready for submission.",
+      toast.success(
+        response?.message || "Enquiry submitted successfully!",
+        {
+          description: "Thank you for contacting Parkhya Solutions.",
+          duration: 3000,
+        }
+      );
+
+      // Reset form after successful submission
+      reset();
+    } catch (error: any) {
+      console.error("Enquiry Submission Error:", error);
+
+      const errorMessage =
+        error?.data?.message ||
+        error?.response?.data?.message ||
+        error?.message ||
+        "Something went wrong. Please try again.";
+
+      toast.error(errorMessage, {
         duration: 3000,
       });
-    } catch {
-      toast.error("Something went wrong. Please try again.");
     }
   };
 
@@ -244,19 +279,6 @@ export default function EnquiryForm() {
                   </div>
 
                   {/* Visitor ID */}
-                  <div className="flex items-center gap-3 self-start rounded-xl border border-emerald-100 bg-emerald-50/70 px-4 py-2.5 sm:self-center">
-
-
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                        Visitor ID
-                      </p>
-
-                      <p className="mt-0.5 text-sm font-bold tracking-wide text-emerald-900">
-                        PS-2026-0001
-                      </p>
-                    </div>
-                  </div>
 
                 </div>
 
@@ -691,13 +713,13 @@ export default function EnquiryForm() {
 
                   <button
                     type="submit"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || enquiryMutation.isPending}
                     className="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl bg-[#08745a] px-7 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(8,116,90,0.20)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#075b46] hover:shadow-[0_12px_24px_rgba(8,116,90,0.25)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-[190px]"
                   >
-                    {isSubmitting ? (
+                    {isSubmitting || enquiryMutation.isPending ? (
                       <>
                         <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-                        Processing...
+                        Submitting...
                       </>
                     ) : (
                       <>
