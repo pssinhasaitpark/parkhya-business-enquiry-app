@@ -24,6 +24,11 @@ import {
 } from "react-icons/fa";
 import { useMutation } from "@tanstack/react-query";
 import { submitEnquiry } from "@/services/enquiry.service";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
+import type { Value } from "react-phone-number-input";
+
+
 
 type CountryOption = {
   label: string;
@@ -43,18 +48,30 @@ const enquirySchema = z.object({
   companyName: z.string().optional(),
   designation: z.string().optional(),
 
-  mobile: z
-    .string()
-    .max(15, "Maximum 15 digits allowed")
-    .regex(/^\d*$/, "Only numbers are allowed")
-    .optional(),
+  // mobile: z
+  //   .string()
+  //   .max(15, "Maximum 15 digits allowed")
+  //   .regex(/^\d*$/, "Only numbers are allowed")
+  //   .optional(),
 
-  whatsapp: z
-    .string()
-    .max(15, "Maximum 15 digits allowed")
-    .regex(/^\d*$/, "Only numbers are allowed")
-    .optional(),
+  // whatsapp: z
+  //   .string()
+  //   .max(15, "Maximum 15 digits allowed")
+  //   .regex(/^\d*$/, "Only numbers are allowed")
+  //   .optional(),
+mobile: z
+  .string()
+  .max(16, "Maximum 15 digits allowed")
+  .regex(/^\+[1-9]\d{1,14}$/, "Please enter a valid mobile number")
+  .optional()
+  .or(z.literal("")),
 
+whatsapp: z
+  .string()
+  .max(16, "Maximum 15 digits allowed")
+  .regex(/^\+[1-9]\d{1,14}$/, "Please enter a valid WhatsApp number")
+  .optional()
+  .or(z.literal("")),
   country: z.string().optional(),
   interests: z.array(z.string()),
 
@@ -125,21 +142,21 @@ export default function EnquiryForm() {
     "w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2 text-base text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 hover:bg-white focus:border-emerald-600 focus:bg-white focus:ring-4 focus:ring-emerald-500/10";
 
   const labelClass =
-    "mb-2.5 block text-[13px] font-semibold tracking-wide text-slate-700";
+    "mb-1.5 block text-[13px] font-semibold tracking-wide text-slate-700";
 
   // -------------------- PHONE HANDLER --------------------
 
-  const handleNumberChange = (
-    value: string,
-    field: "mobile" | "whatsapp"
-  ) => {
-    const digits = value.replace(/\D/g, "").slice(0, 15);
+  // const handleNumberChange = (
+  //   value: string,
+  //   field: "mobile" | "whatsapp"
+  // ) => {
+  //   const digits = value.replace(/\D/g, "").slice(0, 15);
 
-    setValue(field, digits, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-  };
+  //   setValue(field, digits, {
+  //     shouldValidate: true,
+  //     shouldDirty: true,
+  //   });
+  // };
 
   // -------------------- SUBMIT --------------------
 
@@ -187,7 +204,7 @@ export default function EnquiryForm() {
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f2f5f4] px-3 py-6 sm:px-6 sm:py-10 lg:px-8">
+    <main className="relative min-h-screen overflow-hidden bg-white px-3 py-2 sm:px-6 lg:px-8">
 
       {/* Background Decoration */}
 
@@ -198,11 +215,11 @@ export default function EnquiryForm() {
 
         <div className="overflow-hidden rounded-[26px] border border-slate-200/80 bg-white shadow-[0_25px_80px_rgba(15,23,42,0.09)]">
 
-          <section className="min-w-0 px-5 py-8 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+          <section className="min-w-0 px-5 py-8 sm:px-10 sm:py-12 lg:px-6 lg:py-6">
 
             {/* ================= BRAND HEADER ================= */}
 
-            <div className="mb-9 flex flex-col items-center justify-center border-b border-slate-100 pb-8 text-center">
+            <div className=" flex flex-col items-center justify-center text-center">
 
               <Image
                 src="/assets/Ps-logo.png"
@@ -213,9 +230,12 @@ export default function EnquiryForm() {
                 className="h-auto w-56 object-contain sm:w-64"
               />
 
-              <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400 sm:text-xs">
-                Business Enquiry Portal
+              <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400 sm:text-xs">
+                Business Enquiry
               </p>
+               <p className="text-sm leading-6 text-slate-500">
+                  Tell us about your business requirements.
+                </p>
 
             </div>
 
@@ -252,14 +272,14 @@ export default function EnquiryForm() {
             <form
               onSubmit={handleSubmit(onSubmit)}
               noValidate
-              className="space-y-9"
+              className="space-y-5"
             >
 
               {/* ================= SECTION 01 ================= */}
 
-              <section>
+              <section className="mb-2">
 
-                <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mb-2 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
                   {/* Section Heading */}
                   <div className="flex items-center gap-3">
@@ -268,13 +288,11 @@ export default function EnquiryForm() {
                     </span>
 
                     <div>
-                      <h2 className="text-[15px] font-bold text-slate-900">
+                      <h2 className="text-[14px] font-bold text-slate-900">
                         Contact Information
                       </h2>
 
-                      <p className="mt-0.5 text-xs text-slate-500">
-                        Your personal and business details
-                      </p>
+                      
                     </div>
                   </div>
 
@@ -282,7 +300,7 @@ export default function EnquiryForm() {
 
                 </div>
 
-                <div className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2">
 
                   {/* Full Name */}
 
@@ -391,7 +409,7 @@ export default function EnquiryForm() {
 
                   {/* Mobile */}
 
-                  <div>
+                  {/* <div>
                     <label htmlFor="mobile" className={labelClass}>
                       Mobile / Phone
                     </label>
@@ -426,11 +444,50 @@ export default function EnquiryForm() {
                     <p className="mt-1.5 text-[11px] text-slate-400">
                       Maximum 15 digits
                     </p>
-                  </div>
+                  </div> */}
+{/* Mobile */}
 
+<div>
+  <label htmlFor="mobile" className={labelClass}>
+    Mobile / Phone
+  </label>
+
+  <div
+    className={`rounded-xl border bg-slate-50/70 px-3 transition-all duration-200 hover:border-slate-300 focus-within:border-emerald-600 focus-within:bg-white focus-within:ring-4 focus-within:ring-emerald-500/10 ${
+      errors.mobile ? "border-red-400" : "border-slate-200"
+    }`}
+  >
+    <Controller
+      name="mobile"
+      control={control}
+      render={({ field }) => (
+        <PhoneInput
+          international
+          defaultCountry="IN"
+          countryCallingCodeEditable={false}
+          value={(field.value || undefined) as Value}
+          onChange={(value) => field.onChange(value || "")}
+          onBlur={field.onBlur}
+          placeholder="Enter mobile number"
+          className="phone-input-custom"
+        />
+      )}
+    />
+  </div>
+
+  {errors.mobile && (
+    <p className="mt-1.5 text-xs text-red-500">
+      {errors.mobile.message}
+    </p>
+  )}
+
+  <p className="mt-1.5 text-[11px] text-slate-400">
+    Select country code and enter your mobile number.
+  </p>
+</div>
                   {/* WhatsApp */}
 
-                  <div>
+                  {/* <div>
                     <label htmlFor="whatsapp" className={labelClass}>
                       WhatsApp
                     </label>
@@ -465,7 +522,47 @@ export default function EnquiryForm() {
                     <p className="mt-1.5 text-[11px] text-slate-400">
                       Maximum 15 digits
                     </p>
-                  </div>
+                  </div> */}
+                  {/* WhatsApp */}
+
+<div>
+  <label htmlFor="whatsapp" className={labelClass}>
+    WhatsApp
+  </label>
+
+  <div
+    className={`rounded-xl border bg-slate-50/70 px-3 transition-all duration-200 hover:border-slate-300 focus-within:border-emerald-600 focus-within:bg-white focus-within:ring-4 focus-within:ring-emerald-500/10 ${
+      errors.whatsapp ? "border-red-400" : "border-slate-200"
+    }`}
+  >
+    <Controller
+      name="whatsapp"
+      control={control}
+      render={({ field }) => (
+        <PhoneInput
+          international
+          defaultCountry="IN"
+          countryCallingCodeEditable={false}
+          value={(field.value || undefined) as Value}
+          onChange={(value) => field.onChange(value || "")}
+          onBlur={field.onBlur}
+          placeholder="Enter WhatsApp number"
+          className="phone-input-custom"
+        />
+      )}
+    />
+  </div>
+
+  {errors.whatsapp && (
+    <p className="mt-1.5 text-xs text-red-500">
+      {errors.whatsapp.message}
+    </p>
+  )}
+
+  <p className="mt-1.5 text-[11px] text-slate-400">
+    Select country code and enter WhatsApp number.
+  </p>
+</div>
 
                   {/* Country */}
 
@@ -557,31 +654,29 @@ export default function EnquiryForm() {
 
               {/* Divider */}
 
-              <div className="border-t border-slate-100" />
+              {/* <div className="border-t border-slate-100" /> */}
 
               {/* ================= SECTION 02 ================= */}
 
-              <section>
+              <section className="mb-2">
 
-                <div className="mb-6 flex items-center gap-3">
+                <div className="mb-2 flex items-center gap-3">
 
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#092b2b] text-xs font-bold text-emerald-300">
                     02
                   </span>
 
                   <div>
-                    <h2 className="text-[15px] font-bold text-slate-900">
+                    <h2 className="text-[14px] font-bold text-slate-900">
                       Area of Interest
                     </h2>
 
-                    <p className="mt-0.5 text-xs text-slate-500">
-                      Choose the services you are looking for
-                    </p>
+                    
                   </div>
 
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 min-[450px]:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 min-[450px]:grid-cols-2 lg:grid-cols-4">
 
                   {interests.map((interest) => {
                     const isSelected =
@@ -590,7 +685,7 @@ export default function EnquiryForm() {
                     return (
                       <label
                         key={interest}
-                        className={`group flex min-h-[54px] cursor-pointer items-center gap-3 rounded-xl border p-3.5 transition-all duration-200 ${isSelected
+                        className={`group flex min-h-[24px] cursor-pointer items-center gap-3 rounded-xl border p-2 transition-all duration-200 ${isSelected
                           ? "border-emerald-600 bg-emerald-50 shadow-[0_3px_12px_rgba(16,185,129,0.08)]"
                           : "border-slate-200 bg-white hover:border-emerald-300 hover:bg-slate-50"
                           }`}
@@ -636,26 +731,24 @@ export default function EnquiryForm() {
 
               {/* Divider */}
 
-              <div className="border-t border-slate-100" />
+              {/* <div className="border-t border-slate-100" /> */}
 
               {/* ================= SECTION 03 ================= */}
 
-              <section>
+              <section className="mb-2">
 
-                <div className="mb-6 flex items-center gap-3">
+                <div className="mb-2 flex items-center gap-3">
 
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#092b2b] text-xs font-bold text-emerald-300">
                     03
                   </span>
 
                   <div>
-                    <h2 className="text-[15px] font-bold text-slate-900">
-                      Project Requirements
+                    <h2 className="text-[14px] font-bold text-slate-900">
+                      Your Requirements
                     </h2>
 
-                    <p className="mt-0.5 text-xs text-slate-500">
-                      Tell us more about your project
-                    </p>
+                    
                   </div>
 
                 </div>
@@ -668,7 +761,7 @@ export default function EnquiryForm() {
                   className={`${inputClass} min-h-[100px] resize-y leading-7`}
                 />
 
-                <div className="mt-2 flex items-center justify-between gap-3">
+                {/* <div className="mt-2 flex items-center justify-between gap-3">
                   <p className="text-[11px] text-slate-400">
                     More details help us understand your needs.
                   </p>
@@ -676,7 +769,7 @@ export default function EnquiryForm() {
                   <p className="shrink-0 text-xs font-semibold tabular-nums text-slate-500">
                     {requirements.length}/1000
                   </p>
-                </div>
+                </div> */}
 
                 {errors.requirements && (
                   <p className="mt-1.5 text-xs text-red-500">
@@ -714,7 +807,7 @@ export default function EnquiryForm() {
                   <button
                     type="submit"
                     disabled={isSubmitting || enquiryMutation.isPending}
-                    className="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl bg-[#08745a] px-7 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(8,116,90,0.20)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#075b46] hover:shadow-[0_12px_24px_rgba(8,116,90,0.25)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-[190px]"
+                    className="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl bg-[#da3036f0] px-7 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(8,116,90,0.20)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#da3036f0] hover:shadow-[0_12px_24px_rgba(8,116,90,0.25)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-[190px]"
                   >
                     {isSubmitting || enquiryMutation.isPending ? (
                       <>
@@ -740,7 +833,7 @@ export default function EnquiryForm() {
 
             {/* ================= FORM FOOTER ================= */}
 
-            <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-6 text-center sm:flex-row sm:text-left">
+            <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-2 text-center sm:flex-row sm:text-left">
 
               <p className="text-[11px] text-slate-400">
                 © 2026 Parkhya Solutions. All rights reserved.
