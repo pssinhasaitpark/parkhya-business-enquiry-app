@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
 import Select from "react-select";
+// @ts-expect-error - Package does not provide TypeScript declarations
 import countryList from "react-select-country-list";
 
 import {
@@ -22,6 +23,10 @@ import {
   FaRegClock,
 } from "react-icons/fa";
 
+type CountryOption = {
+  label: string;
+  value: string;
+};
 // -------------------- VALIDATION --------------------
 
 const enquirySchema = z.object({
@@ -76,7 +81,7 @@ const interests = [
   "Other",
 ];
 
-const countryOptions = countryList().getData();
+const countryOptions: CountryOption[] = countryList().getData();
 
 // -------------------- COMPONENT --------------------
 
@@ -240,7 +245,7 @@ export default function EnquiryForm() {
 
                   {/* Visitor ID */}
                   <div className="flex items-center gap-3 self-start rounded-xl border border-emerald-100 bg-emerald-50/70 px-4 py-2.5 sm:self-center">
-                   
+
 
                     <div>
                       <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
@@ -455,10 +460,10 @@ export default function EnquiryForm() {
                           options={countryOptions}
                           value={
                             countryOptions.find(
-                              (option) => option.label === field.value
+                              (option: CountryOption) => option.label === field.value
                             ) || null
                           }
-                          onChange={(option) =>
+                          onChange={(option: CountryOption | null) =>
                             field.onChange(option?.label || "")
                           }
                           onBlur={field.onBlur}
@@ -564,8 +569,8 @@ export default function EnquiryForm() {
                       <label
                         key={interest}
                         className={`group flex min-h-[54px] cursor-pointer items-center gap-3 rounded-xl border p-3.5 transition-all duration-200 ${isSelected
-                            ? "border-emerald-600 bg-emerald-50 shadow-[0_3px_12px_rgba(16,185,129,0.08)]"
-                            : "border-slate-200 bg-white hover:border-emerald-300 hover:bg-slate-50"
+                          ? "border-emerald-600 bg-emerald-50 shadow-[0_3px_12px_rgba(16,185,129,0.08)]"
+                          : "border-slate-200 bg-white hover:border-emerald-300 hover:bg-slate-50"
                           }`}
                       >
                         <input
@@ -577,8 +582,8 @@ export default function EnquiryForm() {
 
                         <span
                           className={`flex-1 text-[13px] font-medium leading-5 ${isSelected
-                              ? "text-emerald-900"
-                              : "text-slate-600"
+                            ? "text-emerald-900"
+                            : "text-slate-600"
                             }`}
                         >
                           {interest}
@@ -716,7 +721,7 @@ export default function EnquiryForm() {
             <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-6 text-center sm:flex-row sm:text-left">
 
               <p className="text-[11px] text-slate-400">
-                © {new Date().getFullYear()} Parkhya Solutions. All rights reserved.
+                © 2026 Parkhya Solutions. All rights reserved.
               </p>
 
               <div className="flex items-center gap-2 text-[11px] font-medium text-slate-500">
