@@ -243,7 +243,9 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
 
       <div className="relative mx-auto max-w-5xl">
 
-        <div className="overflow-hidden rounded-[26px] border border-slate-200/80 bg-white shadow-[0_25px_80px_rgba(15,23,42,0.09)]">
+        {/* <div className="overflow-hidden rounded-[26px] border border-slate-200/80 bg-white shadow-[0_25px_80px_rgba(15,23,42,0.09)]"> */}
+        <div className="overflow-hidden rounded-[26px] bg-white ">
+
 
           <section className="min-w-0 px-5 pb-3 pt-8 sm:px-10 sm:pt-12 lg:px-6 lg:pt-6">
 
