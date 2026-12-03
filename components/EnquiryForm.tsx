@@ -159,7 +159,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
     "w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2 text-base text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 hover:bg-white focus:border-emerald-600 focus:bg-white focus:ring-4 focus:ring-emerald-500/10";
 
   const labelClass =
-    "mb-1.5 block text-[13px] font-semibold tracking-wide text-slate-700";
+    "mb-1.5 block text-[15px] font-semibold tracking-wide text-slate-700";
 
   // -------------------- PHONE HANDLER --------------------
 
@@ -245,7 +245,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
 
         <div className="overflow-hidden rounded-[26px] border border-slate-200/80 bg-white shadow-[0_25px_80px_rgba(15,23,42,0.09)]">
 
-          <section className="min-w-0 px-5 py-8 sm:px-10 sm:py-12 lg:px-6 lg:py-6">
+          <section className="min-w-0 px-5 pb-3 pt-8 sm:px-10 sm:pt-12 lg:px-6 lg:pt-6">
 
             {/* ================= BRAND HEADER ================= */}
 
@@ -318,7 +318,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                     </span>
 
                     <div>
-                      <h2 className="text-[14px] font-bold text-slate-900">
+                      <h2 className="text-[15px] font-bold text-slate-900">
                         Contact Information
                       </h2>
 
@@ -692,7 +692,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                   </span>
 
                   <div>
-                    <h2 className="text-[14px] font-bold text-slate-900">
+                    <h2 className="text-[15px] font-bold text-slate-900">
                       Area of Interest
                     </h2>
 
@@ -723,7 +723,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                         />
 
                         <span
-                          className={`flex-1 text-[13px] font-medium leading-5 ${isSelected
+                          className={`flex-1 text-[15px] font-medium leading-5 ${isSelected
                             ? "text-emerald-900"
                             : "text-slate-600"
                             }`}
@@ -769,7 +769,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                   </span>
 
                   <div>
-                    <h2 className="text-[14px] font-bold text-slate-900">
+                    <h2 className="text-[15px] font-bold text-slate-900">
                       Your Requirements
                     </h2>
 
@@ -806,7 +806,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
 
               {/* ================= SUBMIT ================= */}
 
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-2 sm:p-3">
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
@@ -817,11 +817,11 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                     </div>
 
                     <div>
-                      <p className="text-xs font-bold text-slate-800">
+                      <p className="text-[15px] font-bold text-slate-800">
                         Your information is secure
                       </p>
 
-                      <p className="mt-1 max-w-xs text-[11px] leading-5 text-slate-500">
+                      <p className="mt-1 max-w-xs text-[14px] leading-5 text-slate-500">
                         We respect your privacy and use your details
                         only for business communication.
                       </p>
@@ -860,7 +860,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
 
             <div className="mt-4 flex flex-col items-center justify-center gap-3 border-t border-slate-100 pt-2 text-center sm:flex-row sm:text-left">
 
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[15px] text-slate-400">
                 © 2026 Parkhya Solutions. All rights reserved.
               </p>
 
