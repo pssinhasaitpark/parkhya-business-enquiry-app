@@ -27,8 +27,21 @@ import { submitEnquiry } from "@/services/enquiry.service";
 // import PhoneInput from "react-phone-number-input";
 // import "react-phone-number-input/style.css";
 // import type { Value } from "react-phone-number-input";
-import { PhoneInput } from "react-international-phone";
+import dynamic from "next/dynamic";
 import "react-international-phone/style.css";
+
+const PhoneInput = dynamic(
+  () =>
+    import("react-international-phone").then(
+      (mod) => mod.PhoneInput
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-[48px] w-full animate-pulse rounded-lg bg-slate-100" />
+    ),
+  }
+);
 
 
 
