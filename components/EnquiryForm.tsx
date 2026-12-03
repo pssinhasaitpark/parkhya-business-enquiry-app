@@ -247,7 +247,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
         <div className="overflow-hidden rounded-[26px] bg-white ">
 
 
-          <section className="min-w-0 px-5 pb-3 pt-8 sm:px-10 sm:pt-12 lg:px-6 lg:pt-6">
+          <section className="min-w-0 px-5 pt-8 sm:px-10 sm:pt-12 lg:px-6 lg:pt-6">
 
             {/* ================= BRAND HEADER ================= */}
 
@@ -785,7 +785,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                   rows={2}
                   maxLength={1000}
                   // placeholder="Describe your business requirements, project goals, expected features or challenges..."
-                  className={`${inputClass} min-h-[100px] resize-y leading-7`}
+                  className={`${inputClass} min-h-[70px] resize-y leading-7`}
                 />
 
                 {/* <div className="mt-2 flex items-center justify-between gap-3">
