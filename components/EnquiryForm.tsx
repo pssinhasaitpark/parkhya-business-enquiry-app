@@ -24,9 +24,11 @@ import {
 } from "react-icons/fa";
 import { useMutation } from "@tanstack/react-query";
 import { submitEnquiry } from "@/services/enquiry.service";
-import PhoneInput from "react-phone-number-input";
-import "react-phone-number-input/style.css";
-import type { Value } from "react-phone-number-input";
+// import PhoneInput from "react-phone-number-input";
+// import "react-phone-number-input/style.css";
+// import type { Value } from "react-phone-number-input";
+import { PhoneInput } from "react-international-phone";
+import "react-international-phone/style.css";
 
 
 
@@ -59,19 +61,19 @@ const enquirySchema = z.object({
   //   .max(15, "Maximum 15 digits allowed")
   //   .regex(/^\d*$/, "Only numbers are allowed")
   //   .optional(),
-mobile: z
-  .string()
-  .max(16, "Maximum 15 digits allowed")
-  .regex(/^\+[1-9]\d{1,14}$/, "Please enter a valid mobile number")
-  .optional()
-  .or(z.literal("")),
+  mobile: z
+    .string()
+    .max(16, "Maximum 15 digits allowed")
+    .regex(/^\+[1-9]\d{1,14}$/, "Please enter a valid mobile number")
+    .optional()
+    .or(z.literal("")),
 
-whatsapp: z
-  .string()
-  .max(16, "Maximum 15 digits allowed")
-  .regex(/^\+[1-9]\d{1,14}$/, "Please enter a valid WhatsApp number")
-  .optional()
-  .or(z.literal("")),
+  whatsapp: z
+    .string()
+    .max(16, "Maximum 15 digits allowed")
+    .regex(/^\+[1-9]\d{1,14}$/, "Please enter a valid WhatsApp number")
+    .optional()
+    .or(z.literal("")),
   country: z.string().optional(),
   interests: z.array(z.string()),
 
@@ -230,12 +232,12 @@ export default function EnquiryForm() {
                 className="h-auto w-56 object-contain sm:w-64"
               />
 
-              <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400 sm:text-xs">
+              <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-600 sm:text-xs">
                 Business Enquiry
               </p>
-               <p className="text-sm leading-6 text-slate-500">
-                  Tell us about your business requirements.
-                </p>
+              {/* <p className="text-sm leading-6 text-slate-500">
+                Tell us about your business requirements.
+              </p> */}
 
             </div>
 
@@ -292,7 +294,7 @@ export default function EnquiryForm() {
                         Contact Information
                       </h2>
 
-                      
+
                     </div>
                   </div>
 
@@ -318,7 +320,7 @@ export default function EnquiryForm() {
                       <input
                         id="fullName"
                         {...register("fullName")}
-                        placeholder="Enter your full name"
+                        // placeholder="Enter your full name"
                         aria-invalid={!!errors.fullName}
                         className={`${inputClass} pl-11 ${errors.fullName ? "border-red-400" : ""
                           }`}
@@ -349,7 +351,7 @@ export default function EnquiryForm() {
                         id="email"
                         type="email"
                         {...register("email")}
-                        placeholder="name@company.com"
+                        // placeholder="name@company.com"
                         aria-invalid={!!errors.email}
                         className={`${inputClass} pl-11 ${errors.email ? "border-red-400" : ""
                           }`}
@@ -379,7 +381,7 @@ export default function EnquiryForm() {
                       <input
                         id="companyName"
                         {...register("companyName")}
-                        placeholder="Your company name"
+                        // placeholder="Your company name"
                         className={`${inputClass} pl-11`}
                       />
                     </div>
@@ -401,7 +403,7 @@ export default function EnquiryForm() {
                       <input
                         id="designation"
                         {...register("designation")}
-                        placeholder="e.g. Founder, Manager"
+                        // placeholder="e.g. Founder, Manager"
                         className={`${inputClass} pl-11`}
                       />
                     </div>
@@ -445,46 +447,44 @@ export default function EnquiryForm() {
                       Maximum 15 digits
                     </p>
                   </div> */}
-{/* Mobile */}
+                  {/* Mobile */}
 
-<div>
-  <label htmlFor="mobile" className={labelClass}>
-    Mobile / Phone
-  </label>
+                  {/* Mobile */}
 
-  <div
-    className={`rounded-xl border bg-slate-50/70 px-3 transition-all duration-200 hover:border-slate-300 focus-within:border-emerald-600 focus-within:bg-white focus-within:ring-4 focus-within:ring-emerald-500/10 ${
-      errors.mobile ? "border-red-400" : "border-slate-200"
-    }`}
-  >
-    <Controller
-      name="mobile"
-      control={control}
-      render={({ field }) => (
-        <PhoneInput
-          international
-          defaultCountry="IN"
-          countryCallingCodeEditable={false}
-          value={(field.value || undefined) as Value}
-          onChange={(value) => field.onChange(value || "")}
-          onBlur={field.onBlur}
-          placeholder="Enter mobile number"
-          className="phone-input-custom"
-        />
-      )}
-    />
-  </div>
+                  <div>
+                    <label htmlFor="mobile" className={labelClass}>
+                      Mobile / Phone
+                    </label>
 
-  {errors.mobile && (
-    <p className="mt-1.5 text-xs text-red-500">
-      {errors.mobile.message}
-    </p>
-  )}
+                    <div
+                      className={`rounded-xl border bg-slate-50/70 pr-3 transition-all duration-200 focus-within:border-emerald-600 focus-within:bg-white focus-within:ring-4 focus-within:ring-emerald-500/10 ${errors.mobile ? "border-red-400" : "border-slate-200"
+                        }`}
+                    >
+                      <Controller
+                        name="mobile"
+                        control={control}
+                        render={({ field }) => (
+                          <PhoneInput
+                            defaultCountry="in"
+                            value={field.value || ""}
+                            onChange={field.onChange}
+                            inputProps={{
+                              id: "mobile",
+                              name: field.name,
+                              placeholder: "Enter mobile number",
+                              onBlur: field.onBlur,
+                            }}
+                          />
+                        )}
+                      />
+                    </div>
 
-  <p className="mt-1.5 text-[11px] text-slate-400">
-    Select country code and enter your mobile number.
-  </p>
-</div>
+                    {errors.mobile && (
+                      <p className="mt-1.5 text-xs text-red-500">
+                        {errors.mobile.message}
+                      </p>
+                    )}
+                  </div>
                   {/* WhatsApp */}
 
                   {/* <div>
@@ -523,46 +523,41 @@ export default function EnquiryForm() {
                       Maximum 15 digits
                     </p>
                   </div> */}
-                  {/* WhatsApp */}
+                  
+                  <div>
+                    <label htmlFor="whatsapp" className={labelClass}>
+                      WhatsApp
+                    </label>
 
-<div>
-  <label htmlFor="whatsapp" className={labelClass}>
-    WhatsApp
-  </label>
+                    <div
+                      className={`rounded-xl border bg-slate-50/70 pr-3 transition-all duration-200 focus-within:border-emerald-600 focus-within:bg-white focus-within:ring-4 focus-within:ring-emerald-500/10 ${errors.whatsapp ? "border-red-400" : "border-slate-200"
+                        }`}
+                    >
+                      <Controller
+                        name="whatsapp"
+                        control={control}
+                        render={({ field }) => (
+                          <PhoneInput
+                            defaultCountry="in"
+                            value={field.value || ""}
+                            onChange={field.onChange}
+                            inputProps={{
+                              id: "whatsapp",
+                              name: field.name,
+                              placeholder: "Enter WhatsApp number",
+                              onBlur: field.onBlur,
+                            }}
+                          />
+                        )}
+                      />
+                    </div>
 
-  <div
-    className={`rounded-xl border bg-slate-50/70 px-3 transition-all duration-200 hover:border-slate-300 focus-within:border-emerald-600 focus-within:bg-white focus-within:ring-4 focus-within:ring-emerald-500/10 ${
-      errors.whatsapp ? "border-red-400" : "border-slate-200"
-    }`}
-  >
-    <Controller
-      name="whatsapp"
-      control={control}
-      render={({ field }) => (
-        <PhoneInput
-          international
-          defaultCountry="IN"
-          countryCallingCodeEditable={false}
-          value={(field.value || undefined) as Value}
-          onChange={(value) => field.onChange(value || "")}
-          onBlur={field.onBlur}
-          placeholder="Enter WhatsApp number"
-          className="phone-input-custom"
-        />
-      )}
-    />
-  </div>
-
-  {errors.whatsapp && (
-    <p className="mt-1.5 text-xs text-red-500">
-      {errors.whatsapp.message}
-    </p>
-  )}
-
-  <p className="mt-1.5 text-[11px] text-slate-400">
-    Select country code and enter WhatsApp number.
-  </p>
-</div>
+                    {errors.whatsapp && (
+                      <p className="mt-1.5 text-xs text-red-500">
+                        {errors.whatsapp.message}
+                      </p>
+                    )}
+                  </div>
 
                   {/* Country */}
 
@@ -588,7 +583,7 @@ export default function EnquiryForm() {
                           onBlur={field.onBlur}
                           isClearable
                           isSearchable
-                          placeholder="Search and select your country..."
+                          // placeholder="Search and select your country..."
                           noOptionsMessage={() => "No country found"}
                           menuPortalTarget={
                             typeof document !== "undefined"
@@ -671,7 +666,7 @@ export default function EnquiryForm() {
                       Area of Interest
                     </h2>
 
-                    
+
                   </div>
 
                 </div>
@@ -748,7 +743,7 @@ export default function EnquiryForm() {
                       Your Requirements
                     </h2>
 
-                    
+
                   </div>
 
                 </div>
@@ -757,7 +752,7 @@ export default function EnquiryForm() {
                   {...register("requirements")}
                   rows={2}
                   maxLength={1000}
-                  placeholder="Describe your business requirements, project goals, expected features or challenges..."
+                  // placeholder="Describe your business requirements, project goals, expected features or challenges..."
                   className={`${inputClass} min-h-[100px] resize-y leading-7`}
                 />
 
