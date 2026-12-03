@@ -29,6 +29,8 @@ import { submitEnquiry } from "@/services/enquiry.service";
 // import type { Value } from "react-phone-number-input";
 import dynamic from "next/dynamic";
 import "react-international-phone/style.css";
+import { useState } from "react";
+
 
 const PhoneInput = dynamic(
   () =>
@@ -136,14 +138,14 @@ export default function EnquiryForm() {
       email: "",
       companyName: "",
       designation: "",
-      mobile: "",
-      whatsapp: "",
+      mobile: "+91",
+      whatsapp: "+91",
       country: "",
       interests: [],
       requirements: "",
     },
   });
-
+const [phoneInputKey, setPhoneInputKey] = useState(0);
   const selectedInterests = watch("interests") || [];
   const requirements = watch("requirements") || "";
 
@@ -173,9 +175,16 @@ export default function EnquiryForm() {
   //   });
   // };
 
-  // -------------------- SUBMIT --------------------
+  const getValidPhoneNumber = (value?: string) => {
+    if (!value) return "";
 
-  // -------------------- SUBMIT --------------------
+    const digits = value.replace(/\D/g, "");
+    const dialCode = value.match(/^\+\d+/)?.[0] || "";
+
+    const phoneDigits = digits.length - dialCode.replace(/\D/g, "").length;
+
+    return phoneDigits > 0 ? value : "";
+  };
 
   const onSubmit = async (data: EnquiryFormValues) => {
     try {
@@ -184,8 +193,8 @@ export default function EnquiryForm() {
         businessEmail: data.email.trim(),
         companyName: data.companyName?.trim() || "",
         designation: data.designation?.trim() || "",
-        mobile: data.mobile || "",
-        whatsapp: data.whatsapp || "",
+        mobile: getValidPhoneNumber(data.mobile),
+        whatsapp: getValidPhoneNumber(data.whatsapp),
         country: data.country || "",
         areaOfInterest: data.interests || [],
         requirements: data.requirements?.trim() || "",
@@ -203,6 +212,12 @@ export default function EnquiryForm() {
 
       // Reset form after successful submission
       reset();
+
+      setPhoneInputKey((prev) => prev + 1);
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
     } catch (error: any) {
       console.error("Enquiry Submission Error:", error);
 
@@ -351,7 +366,7 @@ export default function EnquiryForm() {
 
                   <div>
                     <label htmlFor="email" className={labelClass}>
-                      Business Email <span className="text-red-500">*</span>
+                      Email <span className="text-red-500">*</span>
                     </label>
 
                     <div className="relative">
@@ -478,8 +493,9 @@ export default function EnquiryForm() {
                         control={control}
                         render={({ field }) => (
                           <PhoneInput
+                          key={`mobile-${phoneInputKey}`}
                             defaultCountry="in"
-                            value={field.value || ""}
+                            value={field.value || "+91"}
                             onChange={field.onChange}
                             inputProps={{
                               id: "mobile",
@@ -536,7 +552,7 @@ export default function EnquiryForm() {
                       Maximum 15 digits
                     </p>
                   </div> */}
-                  
+
                   <div>
                     <label htmlFor="whatsapp" className={labelClass}>
                       WhatsApp
@@ -551,8 +567,9 @@ export default function EnquiryForm() {
                         control={control}
                         render={({ field }) => (
                           <PhoneInput
+                           key={`whatsapp-${phoneInputKey}`}
                             defaultCountry="in"
-                            value={field.value || ""}
+                              value={field.value || "+91"}
                             onChange={field.onChange}
                             inputProps={{
                               id: "whatsapp",
@@ -841,16 +858,16 @@ export default function EnquiryForm() {
 
             {/* ================= FORM FOOTER ================= */}
 
-            <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-2 text-center sm:flex-row sm:text-left">
+            <div className="mt-4 flex flex-col items-center justify-center gap-3 border-t border-slate-100 pt-2 text-center sm:flex-row sm:text-left">
 
               <p className="text-[11px] text-slate-400">
                 © 2026 Parkhya Solutions. All rights reserved.
               </p>
 
-              <div className="flex items-center gap-2 text-[11px] font-medium text-slate-500">
+              {/* <div className="flex items-center gap-2 text-[11px] font-medium text-slate-500">
                 <FaRegClock className="text-emerald-600" />
                 We look forward to connecting with you.
-              </div>
+              </div> */}
 
             </div>
 
@@ -859,10 +876,10 @@ export default function EnquiryForm() {
 
         {/* Bottom Brand Note */}
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-center text-[11px] font-medium tracking-wide text-slate-400">
+        {/* <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-center text-[11px] font-medium tracking-wide text-slate-400">
           <FaGlobe size={11} />
           Technology • Innovation • Digital Transformation
-        </div>
+        </div> */}
 
       </div>
     </main>
