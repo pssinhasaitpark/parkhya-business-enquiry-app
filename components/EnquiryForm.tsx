@@ -156,10 +156,10 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
   // -------------------- STYLES --------------------
 
   const inputClass =
-    "w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2 text-base text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 hover:bg-white focus:border-emerald-600 focus:bg-white focus:ring-4 focus:ring-emerald-500/10";
+    "w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2 text-[15px] min-[800px]:text-[18px] text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 hover:bg-white focus:border-emerald-600 focus:bg-white focus:ring-4 focus:ring-emerald-500/10";
 
   const labelClass =
-    "mb-1.5 block text-[15px] font-semibold tracking-wide text-slate-700";
+    "mb-1.5 block text-[15px] min-[800px]:text-[18px] font-semibold tracking-wide text-slate-700";
 
   // -------------------- PHONE HANDLER --------------------
 
@@ -247,7 +247,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
         <div className="overflow-hidden rounded-[26px] bg-white ">
 
 
-          <section className="min-w-0 px-5 pt-8 sm:px-10 sm:pt-12 lg:px-6 lg:pt-6">
+          <section className="min-w-0 px-5 pb-3 pt-8 sm:px-10 sm:pt-12 lg:px-6 lg:pt-6">
 
             {/* ================= BRAND HEADER ================= */}
 
@@ -262,7 +262,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                 className="h-auto w-56 object-contain sm:w-64"
               />
 
-              <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-600 sm:text-xs">
+              <p className="mt-4 text-[15px] min-[800px]:text-[18px] font-bold uppercase tracking-[0.22em] text-slate-600">
                 Business Enquiry
               </p>
               {/* <p className="text-sm leading-6 text-slate-500">
@@ -320,7 +320,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                     </span>
 
                     <div>
-                      <h2 className="text-[15px] font-bold text-slate-900">
+                      <h2 className="text-[15px] min-[800px]:text-[17px] font-bold text-slate-900">
                         Contact Information
                       </h2>
 
@@ -332,7 +332,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
 
                 </div>
 
-                <div className="grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-x-5 gap-y-3 sm:grid-cols-2">
 
                   {/* Full Name */}
 
@@ -694,7 +694,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                   </span>
 
                   <div>
-                    <h2 className="text-[15px] font-bold text-slate-900">
+                    <h2 className="text-[15px] min-[800px]:text-[17px] font-bold text-slate-900">
                       Area of Interest
                     </h2>
 
@@ -712,7 +712,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                     return (
                       <label
                         key={interest}
-                        className={`group flex min-h-[24px] cursor-pointer items-center gap-3 rounded-xl border p-2 transition-all duration-200 ${isSelected
+                        className={`group flex min-h-[24px] cursor-pointer items-center gap-3 rounded-xl border p-3 transition-all duration-200 ${isSelected
                           ? "border-emerald-600 bg-emerald-50 shadow-[0_3px_12px_rgba(16,185,129,0.08)]"
                           : "border-slate-200 bg-white hover:border-emerald-300 hover:bg-slate-50"
                           }`}
@@ -725,7 +725,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                         />
 
                         <span
-                          className={`flex-1 text-[15px] font-medium leading-5 ${isSelected
+                          className={`flex-1 text-[15px] min-[800px]:text-[18px] font-medium leading-5 ${isSelected
                             ? "text-emerald-900"
                             : "text-slate-600"
                             }`}
@@ -771,7 +771,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                   </span>
 
                   <div>
-                    <h2 className="text-[15px] font-bold text-slate-900">
+                    <h2 className="text-[15px] min-[800px]:text-[17px] font-bold text-slate-900">
                       Your Requirements
                     </h2>
 
@@ -785,7 +785,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                   rows={2}
                   maxLength={1000}
                   // placeholder="Describe your business requirements, project goals, expected features or challenges..."
-                  className={`${inputClass} min-h-[70px] resize-y leading-7`}
+                  className={`${inputClass} min-h-[100px] resize-y leading-7`}
                 />
 
                 {/* <div className="mt-2 flex items-center justify-between gap-3">
@@ -819,7 +819,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                     </div>
 
                     <div>
-                      <p className="text-[15px] font-bold text-slate-800">
+                      <p className="text-[15px] min-[800px]:text-[18px] font-bold text-slate-800">
                         Your information is secure
                       </p>
 
@@ -862,7 +862,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
 
             <div className="mt-4 flex flex-col items-center justify-center gap-3 border-t border-slate-100 pt-2 text-center sm:flex-row sm:text-left">
 
-              <p className="text-[15px] text-slate-400">
+              <p className="text-[15px] min-[800px]:text-[18px] text-slate-400">
                 © 2026 Parkhya Solutions. All rights reserved.
               </p>
 
