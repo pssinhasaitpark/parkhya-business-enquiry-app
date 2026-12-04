@@ -111,3 +111,19 @@ body {
 .react-international-phone-country-selector-dropdown__list-item-dial-code {
   color: #64748b !important;
 }
+[data-sonner-toaster][data-x-position="center"] {
+  position: fixed !important;
+  top: 50% !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translate(-50%, -50%) !important;
+  width: max-content !important;
+  z-index: 999999 !important;
+}
+
+[data-sonner-toaster][data-x-position="center"] [data-sonner-toast] {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+}

@@ -27,13 +27,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <QueryProvider>
-        {children}
-         <Toaster
-          position="top-center"
-          richColors
-          duration={3000}
+          {children}
+          <Toaster
+            position="top-center"
+            richColors
+            duration={4000}
+            toastOptions={{
+              className: "custom-toast",
+            }}
           />
-          </QueryProvider>
+        </QueryProvider>
       </body>
     </html>
   );
