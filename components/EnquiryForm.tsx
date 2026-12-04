@@ -206,7 +206,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
         response?.message || "Enquiry submitted successfully!",
         {
           description: "Thank you for contacting Parkhya Solutions.",
-          duration: 3000,
+          duration: 4000,
         }
       );
 
@@ -648,7 +648,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                             }),
                             option: (base, state) => ({
                               ...base,
-                              fontSize: "13px",
+                              fontSize: "15px",
                               padding: "11px 14px",
                               backgroundColor: state.isSelected
                                 ? "#047857"
@@ -668,7 +668,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                             singleValue: (base) => ({
                               ...base,
                               color: "#334155",
-                              fontSize: "13px",
+                              fontSize: "15px",
                             }),
                           }}
                         />
@@ -725,7 +725,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
                         />
 
                         <span
-                          className={`flex-1 text-[15px] min-[800px]:text-[18px] font-medium leading-5 ${isSelected
+                          className={`flex-1 text-[15px] font-medium leading-5 ${isSelected
                             ? "text-emerald-900"
                             : "text-slate-600"
                             }`}
@@ -862,7 +862,7 @@ const [phoneInputKey, setPhoneInputKey] = useState(0);
 
             <div className="mt-4 flex flex-col items-center justify-center gap-3 border-t border-slate-100 pt-2 text-center sm:flex-row sm:text-left">
 
-              <p className="text-[15px] min-[800px]:text-[18px] text-slate-400">
+              <p className="text-[15px] text-slate-400">
                 © 2026 Parkhya Solutions. All rights reserved.
               </p>
 
