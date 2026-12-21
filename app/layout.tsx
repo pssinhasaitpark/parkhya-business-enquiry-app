@@ -14,10 +14,50 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// export const metadata: Metadata = {
+//   title: "Parkhya solutions Business Enquiry",
+//   description: "Business Enquiry Portal",
+// };
+
 export const metadata: Metadata = {
-  title: "Parkhya solutions Business Enquiry",
-  description: "Business Enquiry Portal",
+  metadataBase: new URL("https://business.parkhya.co.in"),
+
+  title: {
+    default: "Parkhya Solutions | Business Enquiry Portal",
+    template: "%s | Parkhya Solutions",
+  },
+
+  applicationName: "Parkhya Solutions",
+
+  description:
+    "Connect with Parkhya Solutions for professional software development, website development, mobile applications, ERP, CRM and digital business solutions.",
+
+  keywords: [
+    "Parkhya Solutions",
+    "Software Development",
+    "Web Development",
+    "Mobile App Development",
+    "ERP Development",
+    "CRM Solutions",
+    "Business Enquiry",
+  ],
+
+  openGraph: {
+    title: "Parkhya Solutions | Business Enquiry Portal",
+    description:
+      "Explore professional software and digital business solutions by Parkhya Solutions.",
+    url: "https://business.parkhya.co.in/",
+    siteName: "Parkhya Solutions",
+    locale: "en_IN",
+    type: "website",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
+
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
